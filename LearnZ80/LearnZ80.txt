@@ -1,0 +1,10 @@
+Learn Z80
+13-Dec-2026
+
+https://www.youtube.com/watch?v=3cpG9p-Y4Mg
+https://www.chibiakumas.com/z80/z80_2021.php
+
+
+REFERENCE
+LearnZ80.txt
+D:\GitHub\StevePro7\Blogger\Z80
