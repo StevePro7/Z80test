@@ -69,77 +69,77 @@ RegisterLoads:
 
 ;16 bit pair loads
 	
-	ld bc,&1234
-	ld de,&5678
-	ld hl,16383
+	ld BC,&1234				;Load BC with 16 bit Hex value &1234
+	ld DE,&5678				;Load DE with 16 bit Hex value &5678
+	ld HL,16383				;Load DE with 16 bit decimal value 16383 (&3FFF)
+	
+	call ShowAHLBC			;Show Registers
+
+	call NewLine
+	
+;Transfer Registers	
+	ld a,b					;Load accumulator A with reg B
+	
+	ld c,d					;Load C with reg D
+	
+	ld h,d					;Transfer HL to DE 
+	ld l,e					;(Have to do this in two parts)
 
 	call ShowAHLBC			;Show Registers
+
 	
-	call NewLine
-
-;Transfer Registers	
-	ld a, b
-
-	ld c, d
-
-	ld h, d
-	ld l, e
-
-	call ShowAHLBC
-
-
 	jp Finish
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 MemoryWrites:
 	call NewLine
-
-	ld hl,&C000
-	ld c, 16
+	
+	ld hl,&C000				;Address to dump
+	ld c,16					;Bytes to dump
 	call Monitor_MemDumpDirect
 	call NewLine
 	call NewLine
-
-
-	ld hl, &C000
-
-	ld de, (&C000)
-
-	call ShowAHLBC
-	call NewLine
-
-	ld a, &69
-	ld (&C000), a
-
-	ld bc, (&C002)
-
-	ld de, &0666
-	ld (&C004), de
+	
+	
+	ld hl,&C000				;Load HL with immediate &C000
+	
+	ld de,(&C000)			;Load DE from address &C000
 	
 	call ShowAHLBC			;Show Registers
 	call NewLine
-
-	ld hl, IAmALabel
-
-	ld a, (hl)
-
-	ld e, (hl)
-	inc hl
-	ld d, (hl)
-	inc hl
-
-	call ShowAHLBC			;Show Registers
-	call NewLine
-
-	ld a, &69
-	ld bc, &C006
-
-	ld (bc), a
+	
+	ld a,&69				;Load A with immediate 69
+	ld (&C000),a			;Load A to address &C000
+	
+	ld bc,(&C002)			;Load BC from address &C002
+	
+	ld de,&0666				;Load DE with immedaite &0666
+	ld (&C004),de			;Store DE to &C004
 
 	call ShowAHLBC			;Show Registers
 	call NewLine
+	
+	ld hl,IAmALabel			;Load HL with address of label IAmALabel
+	
+	ld a,(hl)				;load a from address in register HL
+	
+	ld e,(hl)				;load E from address in register HL
+	inc hl					;Add 1 to HL
+	ld d,(hl)				;load D from address in register HL
+	inc hl					;Add 1 to HL
+	
+	call ShowAHLBC			;Show Registers
+	call NewLine
+	
+	ld a,&69				;Load A with immediate &69
+	ld bc,&C006				;Load BC with immediate &C006
+	
+	ld (bc),a				;Load address in BC with value in A
 
+	call ShowAHLBC			;Show Registers
+	call NewLine
+	
 	ld hl,&C008				;Destination address
 	
 	ld de,&9876				;Test Value
@@ -155,17 +155,17 @@ MemoryWrites:
 	
 	call ShowAHLBC			;Show Registers
 	call NewLine	
-
-
-	ld hl, &C000
-	ld c, 16
+	
+	
+	ld hl,&C000				;Address to dump
+	ld c,16					;Bytes to dump
 	call Monitor_MemDumpDirect
-	call NewLine
-
-	ld hl, IAmALabel
-	ld c, 16
+	call NewLine	
+	
+	ld hl,IAmALabel				;Address to dump
+	ld c,16					;Bytes to dump
 	call Monitor_MemDumpDirect
-
+	
 	jp Finish
 	
 
@@ -175,115 +175,115 @@ IAmALabel:
 	
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-IncDecNeg:
-	ld hl, &00FE
+IncDecNeg:	
+	ld hl,&00FE
 
-	call ShowAHLBC
+	call ShowAHLBC			;Show Registers
 	inc hl
-	call ShowAHLBC
+	call ShowAHLBC			;Show Registers
 	inc hl
-	call ShowAHLBC
-
-	call NewLine
-
-	call ShowAHLBC
-	dec hl
-	call ShowAHLBC
-	dec hl
-	call ShowAHLBC
+	call ShowAHLBC			;Show Registers
 	
-	call NewLine
-
-
-	call ShowAHLBC
+	call NewLine	
+	
+	call ShowAHLBC			;Show Registers
+	dec hl
+	call ShowAHLBC			;Show Registers
+	dec hl
+	call ShowAHLBC			;Show Registers
+	
+	call NewLine	
+	
+	
+	call ShowAHLBC			;Show Registers
 	inc l
-	call ShowAHLBC
+	call ShowAHLBC			;Show Registers
 	inc l
-	call ShowAHLBC
-
-
-	call NewLine
-
-	call ShowAHLBC
+	call ShowAHLBC			;Show Registers
+	
+	
+	call NewLine	
+	
+	call ShowAHLBC			;Show Registers
 	dec l
-	call ShowAHLBC
+	call ShowAHLBC			;Show Registers
 	dec l
-	call ShowAHLBC
-
-	call NewLine
-
-	ld a, 1
-
-	neg
-	call ShowAHLBC
-
-	neg
-	call ShowAHLBC
-
-	neg
-	call ShowAHLBC
-
-
-	call NewLine
-
-
+	call ShowAHLBC			;Show Registers
+	
+	call NewLine	
+	
+	ld a,1
+	
+	neg						;Negate A
+	call ShowAHLBC			;Show Registers
+	
+	neg						;Negate A
+	call ShowAHLBC			;Show Registers
+	
+	neg						;Negate A
+	call ShowAHLBC			;Show Registers
+	
+	
+	call NewLine	
+	
+	
 	jp Finish
-
+	
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 AddSub:
-	ld a, &F0
-	ld b, 2
-	ld c, &10
-
+	ld a,&F0
+	ld b,2
+	ld c,&10
+	
 	call ShowAHLBC			;Show Registers
-	call NewLine
-
-	add a, b
-	add b
-
+	call NewLine	
+	
+	add a,b					;A=A+B
+	add b					;A=A+B (Same meaning as ADD A,B)
+	
 	call ShowAHLBC			;Show Registers
-	call NewLine
-
-	add 1
-
+	call NewLine	
+	
+	add 1 					;A=A+1 (immediate value)
+	
 	call ShowAHLBC			;Show Registers
-	call NewLine
-
+	call NewLine	
+	
 	;These are impossible
 	;add b,a				;Destination must be Accumulator
 	;add b,c
-
+	
 	sub c
 	sub 1
-
+	
 	call ShowAHLBC			;Show Registers
 	call NewLine
 	call NewLine
-
-	ld hl, &0666
-	ld bc, &1001
-
+	
+	ld hl,&0666
+	ld bc,&1001
+	
 	call ShowAHLBC			;Show Registers
 	call NewLine
 	
-	add hl, bc
-
+	add hl,bc
+	
 	call ShowAHLBC			;Show Registers
 	call NewLine
-
+	
 	;sub hl,bc				;This doesn't exist
-
-	or a					; Carry = 0
-	sbc hl, bc				;Subtract with Carry HL=HL-(BC + Carry)
-
+	
+	or a					;Carry=0
+	sbc hl,bc				;Subtract with Carry HL=HL-(BC + Carry)
+	
 	call ShowAHLBC			;Show Registers
 	call NewLine
-
-	ld bc, -&100
-	add hl, bc
-
-	call ShowAHLBC
-
+	
+	ld bc,-&100
+	add hl,bc
+	
+	call ShowAHLBC			;Show Registers
+	
 	jp Finish
 	
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

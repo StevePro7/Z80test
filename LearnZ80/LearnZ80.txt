@@ -8,3 +8,10 @@ https://www.chibiakumas.com/z80/z80_2021.php
 REFERENCE
 LearnZ80.txt
 D:\GitHub\StevePro7\Blogger\Z80
+
+
+Instructions
+cpl	one's complement	Complement	flip bits
+neg	two's complement	Negate		flip bits + 1
+
+ccf	Complement Carry Flag
