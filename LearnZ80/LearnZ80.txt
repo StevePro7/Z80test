@@ -15,3 +15,39 @@ cpl	one's complement	Complement	flip bits
 neg	two's complement	Negate		flip bits + 1
 
 ccf	Complement Carry Flag
+
+
+Carry vs. Overflow
+Carry (C) 	is concerned with unsigned arithmetic
+Overflow (P/V) 	is concerned with   signed arithmetic
+
+Remember signed byte = -128 to 127	OR 1000 0000 to 0111 1111	0x80 to 0x7F
+
+Parity Odd vs Even
+number of bits set to 1 in the accumulator is even or odd
+
+IMPORTANT
+only certain instructions affect parity flag i.e. NOT load 
+if an instruction affects parity e.g. xor then number of bits are counted -> P/V flag
+
+### Z80 conditional jumps – quick reference
+| Instruction 	| Flag condition| Meaning 			|
+|:---		|:---:		|:---				|
+| `JR Z` 	| Z = 1 	| Result is zero 		|
+| `JR NZ` 	| Z = 0 	| Result is non-zero 		|
+| `JR C` 	| C = 1 	| Carry / borrow 		|
+| `JR NC` 	| C = 0 	| No carry / no borrow 		|
+| `JR PO` 	| P/V = 0 	| Odd parity / No overflow 	|
+| `JR PE` 	| P/V = 1 	| Even parity / Overflow	|
+
+OR
+ld a, 32
+ld b, 48
+cp d	 ; perform internal subtraction but do not store the result back in A!
+
+call Z,ZeroString		; A =  D
+call NZ,NonZeroString		; A != D
+call C,ShowCarry		; A <  D
+call NC,ShowNoCarry		; A >= D
+
+NonZero
