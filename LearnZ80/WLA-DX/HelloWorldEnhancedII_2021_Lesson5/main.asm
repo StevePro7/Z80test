@@ -20,6 +20,13 @@ banks 1
 .define VDPData $be
 .define VRAMWrite $4000
 .define CRAMWrite $c000
+.define ScreenColumns 32
+.define ScreenRows 24
+
+.enum $c800
+NextCharX db
+NextCharY db
+.ende
 
 ;==============================================================
 ; SDSC tag and SMS rom header
@@ -128,8 +135,340 @@ main:
     ld a,$81
     out (VDPControl),a
 
-    ; Infinite loop to stop program
--:  jr -
+    ; Start below the existing message
+    xor a
+    ld (NextCharX),a
+    inc a
+    ld (NextCharY),a
+    jp Lesson5
+.ends
+
+;==============================================================
+; Lesson 5 - rotates, shifts and bitwise operations
+;==============================================================
+.section "Lesson 5" free
+Lesson5:
+    ld hl,0
+    ld de,0
+    ld bc,0
+    ld a,0
+
+    jp RLC_RRC
+    ;jp SLA_SRA
+    ;jp SLL_SRL
+    ;jp RL_RR
+    ;jp BitwiseOps
+
+RLC_RRC:
+    ld a,%01010111
+    call ShowAbitsF
+    call NewLine
+    ld b,8
+Example1A:
+    rlc a
+    call ShowAbitsF
+    djnz Example1A
+    call NewLine
+    ld a,%01010111
+    call ShowAbitsF
+    call NewLine
+    ld b,8
+Example1B:
+    rrc a
+    call ShowAbitsF
+    djnz Example1B
+    jp Finish
+
+SLA_SRA:
+    ld a,%01010111
+    call ShowAbitsF
+    call NewLine
+    ld b,8
+Example2A:
+    sla a
+    call ShowAbitsF
+    djnz Example2A
+    call NewLine
+    ld a,%11010111
+    call ShowAbitsF
+    call NewLine
+    ld b,8
+Example2B:
+    sra a
+    call ShowAbitsF
+    djnz Example2B
+    jp Finish
+
+SLL_SRL:
+    ld a,%01010111
+    call ShowAbitsF
+    call NewLine
+    ld b,8
+Example3A:
+    sll a                   ; Undocumented Z80 instruction
+    call ShowAbitsF
+    djnz Example3A
+    call NewLine
+    ld a,%01010111
+    call ShowAbitsF
+    call NewLine
+    ld b,8
+Example3B:
+    srl a
+    call ShowAbitsF
+    djnz Example3B
+    jp Finish
+
+RL_RR:
+    ld de,$0057
+    ld de,$00d6             ; Comment out to use the value above
+    call ShowDEbits
+    call NewLine
+    ld b,8
+Example4A:
+    sla e
+    rl d
+    call ShowDEbits
+    djnz Example4A
+    call NewLine
+    ld de,$5700
+    ld de,$d600             ; Comment out to use the value above
+    call ShowDEbits
+    call NewLine
+    ld b,8
+Example4B:
+    sra d
+    rr e
+    call ShowDEbits
+    djnz Example4B
+    jp Finish
+
+BitwiseOps:
+    ld a,%01010111
+    call ShowAbitsF
+    and $f0
+    call ShowAbitsF
+    call NewLine
+    ld a,%01010111
+    call ShowAbitsF
+    or $f0
+    call ShowAbitsF
+    call NewLine
+    ld a,%01010111
+    ld b,$f0
+    call ShowAbitsF
+    xor b
+    call ShowAbitsF
+    call NewLine
+    call ShowAbitsF
+    cpl
+    call ShowAbitsF
+    cpl
+    call ShowAbitsF
+    jp Finish
+
+Finish:
+    di
+    halt
+.ends
+
+;==============================================================
+; Bit and flag display
+;==============================================================
+.section "Bit display" free
+ShowDEbits:
+; Displays D and E in hex and binary; preserves registers and flags
+    push af
+    push hl
+    push bc
+    ld l,d
+    ld a,'D'
+    call ShowHexOne
+    call ShowLbits
+    ld l,e
+    ld a,'E'
+    call ShowHexOne
+    call ShowLbits
+    call NewLine
+    pop bc
+    pop hl
+    pop af
+    ret
+
+ShowAbitsF:
+; Displays A in hex and binary and the flags; preserves registers and flags
+    push af
+    push hl
+    push bc
+    push af
+    ld l,a
+    ld a,'A'
+    call ShowHexOne
+    call ShowLbits
+    jp ShowBFB
+
+ShowAF:
+; Displays A in hex and the flags; preserves registers and flags
+    push af
+    push hl
+    push bc
+    push af
+    ld l,a
+    ld a,'A'
+    call ShowHexOne
+ShowBFB:
+    ld a,'F'
+    call PrintChar
+    ld a,':'
+    call PrintChar
+    pop af
+    push af
+    ld a,'C'
+    jr c,+
+    ld a,'-'
++:  call PrintChar
+    pop af
+    push af
+    ld a,'V'
+    jp pe,+
+    ld a,'-'
++:  call PrintChar
+    pop af
+    push af
+    ld a,'Z'
+    jp z,+
+    ld a,'-'
++:  call PrintChar
+    pop af
+    push af
+    ld a,'S'
+    jp m,+
+    ld a,'-'
++:  call PrintChar
+    pop af
+    call NewLine
+    pop bc
+    pop hl
+    pop af
+    ret
+
+ShowLbits:
+; Prints L in binary; affects A, B and L
+    ld b,8
+-:  ld a,'0'
+    sla l
+    jr nc,+
+    ld a,'1'
++:  call PrintChar
+    djnz -
+    ld a,' '
+    jp PrintChar
+
+ShowHexOne:
+; Prints a label in A followed by the value of L
+    call PrintChar
+    ld a,':'
+    call PrintChar
+    jr ShowHexOneB
+
+ShowHexPair:
+; Prints the label in BC followed by the value of HL
+    ld a,b
+    call PrintChar
+    ld a,c
+    call PrintChar
+    ld a,':'
+    call PrintChar
+    ld a,h
+    call ShowHex
+ShowHexOneB:
+    ld a,l
+    call ShowHex
+    ld a,' '
+    jp PrintChar
+.ends
+
+;==============================================================
+; Text output
+;==============================================================
+.section "Text output" free
+Printchar:
+PrintChar:
+; Prints ASCII A at the cursor; preserves registers and flags
+    call PrintCharNoInc
+    push af
+    ld a,(NextCharX)
+    inc a
+    ld (NextCharX),a
+    cp ScreenColumns
+    call nc,NewLine
+    pop af
+    ret
+
+PrintCharNoInc:
+    push af
+    push bc
+    push hl
+    sub ' '
+    ld c,a
+    ; Name table address = $3800 + (y * 32 + x) * 2
+    ld a,(NextCharY)
+    ld l,a
+    ld h,0
+    add hl,hl
+    add hl,hl
+    add hl,hl
+    add hl,hl
+    add hl,hl
+    ld a,(NextCharX)
+    add a,l
+    ld l,a
+    add hl,hl
+    ld a,h
+    or >($3800 | VRAMWrite)
+    ld h,a
+    call SetVDPAddress
+    ld a,c
+    out (VDPData),a
+    push ix                 ; Delay between VDP writes
+    pop ix
+    xor a
+    out (VDPData),a
+    pop hl
+    pop bc
+    pop af
+    ret
+
+NewLine:
+; Wraps to the top after row 23; preserves registers and flags
+    push af
+    xor a
+    ld (NextCharX),a
+    ld a,(NextCharY)
+    inc a
+    cp ScreenRows
+    jr c,+
+    xor a
++:  ld (NextCharY),a
+    pop af
+    ret
+
+ShowHex:
+; Prints A as two hexadecimal digits; affects A and flags
+    push af
+    rrca
+    rrca
+    rrca
+    rrca
+    call PrintHexDigit
+    pop af
+PrintHexDigit:
+    and $0f
+    add a,'0'
+    cp '9'+1
+    jr c,+
+    add a,'A'-'9'-1
++:  jp PrintChar
 .ends
 
 ;==============================================================

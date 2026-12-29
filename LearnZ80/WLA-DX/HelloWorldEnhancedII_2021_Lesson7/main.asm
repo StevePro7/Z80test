@@ -162,9 +162,9 @@ Lesson7:
     ld bc,0
     ld a,0
 
-    ;jp TestLdirLddr
+    jp TestLdirLddr
     ;jp TestOutIn_SMS
-    jp TestOtir_SMS
+    ;jp TestOtir_SMS
 
 ;--------------------------------------------------------------
 ; LDIR / LDDR / LDI / LDD

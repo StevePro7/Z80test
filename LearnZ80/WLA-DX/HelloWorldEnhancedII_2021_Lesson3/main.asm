@@ -169,11 +169,11 @@ Lesson3:
     ld a,0
 
     ; Enable ONE of these
-    jp Zero
+    ;jp Zero
     ;jp Carry
     ;jp OverFlow
     ;jp Parity
-    ;jp Compare
+    jp Compare
     ;jp BitTest
 
 ;--------------------------------------------------------------

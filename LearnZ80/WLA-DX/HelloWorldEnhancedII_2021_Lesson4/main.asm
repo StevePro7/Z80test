@@ -173,10 +173,10 @@ Lesson4:
     ld a,0
 
     ; Enable ONE of these
-    ;jp StackTest1          ; Simple backup / restore of values
+    jp StackTest1          ; Simple backup / restore of values
     ;jp StackTest2          ; The stack and subroutines
     ;jp StackTest3          ; Special stack commands
-    jp ShadowRegs           ; Shadow registers and swaps
+    ;jp ShadowRegs           ; Shadow registers and swaps
 
 ;--------------------------------------------------------------
 

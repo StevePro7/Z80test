@@ -179,12 +179,12 @@ Lesson6:
     ld a,0
 
     ; The first jp that isn't commented out is the one that runs
-    ;jp LabelsAndSymbols        ; Labels and symbols
-    jp OrgStatement             ; Origin
+    jp LabelsAndSymbols        ; Labels and symbols
+    ;jp OrgStatement             ; Origin
     ;jp ConditionalCompilation
     ;jp DefinedBytes            ; Defined bytes, aligns and lookups
-    jp VectorTable              ; Vectors, custom RST, relocatable code
-    jp Macros
+    ;jp VectorTable              ; Vectors, custom RST, relocatable code
+    ;jp Macros
 
 ;--------------------------------------------------------------
 ; Labels and symbols
