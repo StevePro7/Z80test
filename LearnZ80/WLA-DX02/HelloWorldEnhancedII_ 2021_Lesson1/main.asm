@@ -160,13 +160,30 @@ Lesson1:
 
     ; Enable ONE of these
     ;jp SubsAndLabels        ; Subroutines, labels, jumps
-    ;jp RegisterLoads       ; Load immediates
+    jp RegisterLoads       ; Load immediates
     ;jp MemoryWrites        ; Work with addresses
     ;jp IncDecNeg           ; Inc Dec
-    ;jp AddSub              ; Add Sub 
-
+    ;jp AddSub              ; Add Sub
 
 ;--------------------------------------------------------------
+
+SubsAndLabels:
+    call ShowHello          ; a subroutine - it runs and comes back
+    jp Finish               ; jump to label Finish
+
+ShowHello:
+    ld hl,Lesson1Message
+    call PrintString
+    ret
+
+;--------------------------------------------------------------
+
+RegisterLoads:
+    ld a,$69                ; Load A with hex value 69
+    call ShowAHLBC
+    call NewLine
+	
+	jp Finish
 
 Finish:
     di

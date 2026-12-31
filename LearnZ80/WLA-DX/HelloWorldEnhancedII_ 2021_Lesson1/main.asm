@@ -160,10 +160,10 @@ Lesson1:
 
     ; Enable ONE of these
     ;jp SubsAndLabels        ; Subroutines, labels, jumps
-    ;jp RegisterLoads       ; Load immediates
+    jp RegisterLoads       ; Load immediates
     ;jp MemoryWrites        ; Work with addresses
     ;jp IncDecNeg           ; Inc Dec
-    jp AddSub              ; Add Sub
+    ;jp AddSub              ; Add Sub
 
 ;--------------------------------------------------------------
 
