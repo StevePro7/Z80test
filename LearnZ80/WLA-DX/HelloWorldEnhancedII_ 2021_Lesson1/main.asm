@@ -472,7 +472,8 @@ ShowHex:
         rrca
         call PrintHexChar
     pop af
-    and %00001111
+    and %11110000
+
 PrintHexChar:
     or a                    ; Clear carry
     daa                     ; Converts 0-15 to '0'-'9', 'A'-'F'
